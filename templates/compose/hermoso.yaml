@@ -1,0 +1,25 @@
+# documentation: https://github.com/hermoso-ai/hermoso
+# slogan: Open-source AI marketing platform: make ads, post everywhere and run ad campaigns from any AI agent over MCP.
+# category: ai
+# tags: marketing, social media, ads, mcp, ai agent, scheduling, automation
+# logo: svgs/hermoso.svg
+# port: 3000
+
+services:
+  hermoso:
+    image: ghcr.io/hermoso-ai/hermoso:0.1.0
+    environment:
+      - SERVICE_URL_HERMOSO_3000
+      - HERMOSO_PUBLIC_URL=${SERVICE_URL_HERMOSO}
+      - HERMOSO_SERVER_TOKEN=${SERVICE_PASSWORD_64_SERVERTOKEN}
+      - HERMOSO_SECRET_KEY=${SERVICE_PASSWORD_64_SECRETKEY}
+      - HERMOSO_API_KEY=${HERMOSO_API_KEY}
+      - LAUNCH_BUILDER=off
+      - TRUST_PROXY=1
+    volumes:
+      - hermoso-data:/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
